@@ -11,7 +11,6 @@ const stringSchema = new Schema<IStringAnalysis>(
     value: {
       type: String,
       required: true,
-      trim: true,
     },
     properties: {
       length: { type: Number, required: true },
@@ -34,5 +33,8 @@ const stringSchema = new Schema<IStringAnalysis>(
     versionKey: false,
   }
 );
+
+stringSchema.index({ value: 1 });
+stringSchema.index({ id: 1 });
 
 export default model<IStringAnalysis>("String", stringSchema);

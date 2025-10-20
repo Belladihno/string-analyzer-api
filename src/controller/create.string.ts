@@ -14,18 +14,18 @@ export const createString = async (
 ): Promise<void> => {
   try {
     const { value } = req.body;
-    if (!value) {
-      res.status(400).json({ message: 'Missing "value" field' });
+    if (value === undefined || value === null) {
+      res.status(400).json({ error: 'Missing "value" field' });
       return;
     }
     if (typeof value !== "string") {
-      res.status(422).json({ message: '"value" must be a string' });
+      res.status(422).json({ error: '"value" must be a string' });
       return;
     }
 
     const existingString = await StringModel.findOne({ value });
     if (existingString) {
-      res.status(409).json({ message: "String already exists" });
+      res.status(409).json({ error: "String already exists in the system" });
       return;
     }
 
