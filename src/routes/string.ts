@@ -1,3 +1,4 @@
+import { filterByNaturalLanguage } from "../controller/natural.language.filter";
 import { createString } from "../controller/create.string";
 import { deleteString } from "../controller/delete.string";
 import { getStringByValue } from "../controller/get.string";
@@ -10,5 +11,6 @@ router.get("/", getAllStrings);
 router.get("/:string_value", getStringByValue)
 router.post("/", createString);
 router.delete("/:string_value", deleteString);
+router.get("/filter-by-natural-language", filterByNaturalLanguage);
 
 export default router;
