@@ -34,7 +34,5 @@ const stringSchema = new Schema<IStringAnalysis>(
   }
 );
 
-stringSchema.index({ value: 1 });
-stringSchema.index({ id: 1 });
 
 export default model<IStringAnalysis>("String", stringSchema);
