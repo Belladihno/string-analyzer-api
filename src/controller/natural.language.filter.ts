@@ -39,7 +39,7 @@ export const filterByNaturalLanguage = async (
       res.status(422).json({
         error: "Query parsed but resulted in conflicting filters",
         conflicts: conflicts,
-        parsed_filters: parsed_filters,
+        parsed_filters,
       });
       return;
     }
@@ -49,7 +49,7 @@ export const filterByNaturalLanguage = async (
     if (error) {
       res.status(400).json({
         error: error,
-        parsed_filters: parsed_filters,
+        parsed_filters,
       });
       return;
     }
