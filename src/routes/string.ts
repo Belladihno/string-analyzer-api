@@ -1,7 +1,7 @@
-import { createString } from "@/controller/create.string";
-import { deleteString } from "@/controller/delete.string";
-import { getStringByValue } from "@/controller/get.string";
-import { getAllStrings } from "@/controller/get.strings";
+import { createString } from "../controller/create.string";
+import { deleteString } from "../controller/delete.string";
+import { getStringByValue } from "../controller/get.string";
+import { getAllStrings } from "../controller/get.strings";
 import { Router } from "express";
 
 const router = Router();
